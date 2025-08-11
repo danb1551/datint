@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vse.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='logreg.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">DATINT</a></h1>
+        <nav>
+            <a href="{{ url_for('login') }}">Přihlásit se</a>
+            <a href="{{ url_for('register') }}">Zaregistrovat se</a>
+        </nav>
+    </header>
+    <p style="text-align: center; margin: 0px; padding: 6px;">V případě potíží pište <a href="https://www.instagram.com/datint.pardubice/">@datint.pardubice</a></p>
+    <main>
+        {% if error_message %}
+        <p style="color: red; text-align: center; align-items: center;">{{ error_message }}</p>
+        {% endif %}
+        <div>
+            <form method="post" enctype="multipart/form-data">
+                <h2 style="text-align: center;">Registrace</h2>
+                <label>Uživatelské jméno: <br><input type="text" name="username" required></label><br>
+                <label>Heslo: <br><input type="password" name="password" required></label><br>
+                <label>Jméno: <br><input type="text" name="name" required></label><br>
+                <label>Instagram: <br><input type="text" name="instagram"></label><br>
+                <label>Status: <br>
+                    <select name="status">
+                        <option value="VOLNÝ">Volný</option>
+                        <option value="ZADANÝ">Zadaný</option>
+                        <option value="NIKOHO NEHLEDÁ">Nikoho nehledá</option>
+                    </select>
+                </label><br>
+                <label>Pokoj na intru: <br><input type="text" name="room"></label><br>
+                <label>Pohlaví: <br><input type="text" name="gender"></label><br>
+                <label>Věk: <br><input type="number" name="age" min="12" max="28"></label><br>
+    <!--        <label>Info: <br><textarea name="info"></textarea></label><br>  -->
+                <label>Info: <textarea name="info" id="info" maxlength="400" oninput="updateCharCount()"></textarea></label><br>
+                <p>Zbývající znaky: <span id="charCount">400</span></p>
+
+                <label class="custom-file-upload" style="width: 390px;">Vybrat fotografii <input type="file" name="photo"></label><br>
+                <button type="submit" style="margin-top: 0px;">Registrovat</button>
+                <h2 style="text-align: center; margin: 0px; padding: 12px;">!!! Jakékoliv podvodné účty budou smazány !!!</h2>
+                <p><a href="{{ url_for('login') }}">Máte účet? Přihlaste se zde.</a></p>
+            </form>
+        </div>
+    </main>
+    <script>
+        function updateCharCount() {
+            const textarea = document.getElementById('info');
+            const charCount = document.getElementById('charCount');
+            const maxLength = textarea.getAttribute('maxlength');
+            const remaining = maxLength - textarea.value.length;
+            charCount.textContent = remaining;
+        }
+    </script>
+</body>
+</html>

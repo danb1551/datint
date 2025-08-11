@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h1>Správa uživatelských účtů</h1>
+    <a href="{{ url_for('admin_logout') }}">Odhlásit se</a>
+    {% if zprava %}
+        <p style="color: red;">{{ zprava }}</p>
+    {% endif %}
+    {% for user in users %}
+        <div style="border: 1px solid #000; padding: 10px; margin-bottom: 10px;">
+            <h2>{{ user[3] if user[3] else "Neznámé jméno" }}</h2>
+            <p><strong>Uživatelské jméno:</strong> {{ user[1] }}</p>
+            <p><strong>Instagram:</strong> {{ user[4] if user[4] else "Neuvedeno" }}</p>
+            <p><strong>Status:</strong> {{ user[5] if user[5] else "Neuvedeno" }}</p>
+            <p><strong>Místnost:</strong> {{ user[6] if user[6] else "Neuvedeno" }}</p>
+            <p><strong>Pohlaví:</strong> {{ user[7] if user[7] else "Neuvedeno" }}</p>
+            <p><strong>Věk:</strong> {{ user[8] if user[8] else "Neuvedeno" }}</p>
+            <p><strong>Info:</strong> {{ user[9] if user[9] else "Neuvedeno" }}</p>
+            {% if user[10] %}
+                <img src="{{ url_for('uploaded_file', filename=user[10]) }}" alt="Profilová fotka" width="150">
+            {% else %}
+                <p><em>Bez profilové fotky</em></p>
+            {% endif %}
+            <a href="{{ url_for('admin_edit_user', user_id=user[0]) }}">Upravit</a>
+            <a href="#" onclick="deleteUser({{ user[0] }})">Smazat</a>
+            <script>
+                function deleteUser(userId) {
+                    if (confirm('Opravdu chcete smazat tohoto uživatele?')) {
+                        fetch(`/admin/delete/${userId}`, { method: 'POST' })
+                            .then(response => window.location.reload());
+                    }
+                }
+            </script>
+            
+        </div>
+    {% endfor %}
+</body>
+</html>

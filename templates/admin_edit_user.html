@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upravit uživatele</title>
+</head>
+<body>
+    <h1>Upravit uživatelský účet</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Jméno: <input type="text" name="name" value="{{ user[3] }}"></label><br>
+        <label>Instagram: <input type="text" name="instagram" value="{{ user[4] }}"></label><br>
+        
+        <label>Status: 
+            <select name="status">
+                <option value="ZADANÝ" {% if user[5] == 'ZADANÝ' %}selected{% endif %}>Zadaný</option>
+                <option value="VOLNÝ" {% if user[5] == 'VOLNÝ' %}selected{% endif %}>Volný</option>
+                <option value="NIKOHO NEHLEDÁ" {% if user[5] == 'NIKOHO NEHLEDÁ' %}selected{% endif %}>Nikoho nehledá</option>
+            </select>
+        </label><br>
+        
+        <label>Místnost: <input type="text" name="room" value="{{ user[6] }}"></label><br>
+        <label>Pohlaví: <input type="text" name="gender" value="{{ user[7] }}"></label><br>
+        <label>Věk: <input type="number" name="age" value="{{ user[8] }}"></label><br>
+        <label>Info: <textarea name="info">{{ user[9] }}</textarea></label><br>
+        <label>Profilová fotka: <input type="file" name="photo"></label><br>
+        {% if user[10] %}
+            <img src="{{ url_for('uploaded_file', filename=user[10]) }}" alt="Profilová fotka" width="150"><br>
+        {% endif %}
+        <button type="submit">Uložit změny</button>
+    </form>
+    <a href="{{ url_for('admin_dashboard') }}">Zpět na přehled</a>
+</body>
+</html>

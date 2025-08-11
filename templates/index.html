@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>DATINT</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='/ikony/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='/ikony/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='/ikony/favicon-16x16.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='/ikony/site.webmanifest') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vse.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">DATINT</a></h1>
+        {% if logged_in %}
+        <nav>
+            <a href="{{ url_for('profile') }}">Upravit profil</a>
+            <a href="{{ url_for('logout') }}">Odhlásit se</a>
+        </nav>
+        {% else %}
+        <nav>
+            <a href="{{ url_for('login') }}">Přihlásit se</a>
+            <a href="{{ url_for('register') }}">Zaregistrovat se</a>
+        </nav>
+        {% endif %}
+    </header>
+    <p style="text-align: center; margin: 0px; padding: 6px;">V případě potíží pište <a href="https://www.instagram.com/datint.pardubice/">@datint.pardubice</a></p>
+    <main>
+        {% if logged_in %}
+        <h2>Uživatelé</h2>
+        <section>
+            {% for user in users %}
+            <article>
+                    <img src="{{ url_for('uploaded_file', filename=user[7] if user[7] else 'default.jpg') }}" alt="Foto">
+                <div class="text-pod-obrazem">
+                <h2>{{ user[0] }}</h2>
+                <ul>
+                    <li>Instagram: <a href="https://www.instagram.com/{{ user[1] }}/" target="_blank">{{ user[1] }}</a></li>
+                    <li>Stav:      {{ user[2] }}</li>
+                    <li>Pokoj:     {{ user[3] }}</li>
+                    <li>Pohlaví:   {{ user[4] }}</li>
+                    <li>Věk:       {{ user[5] }}</li>
+                </ul>
+                <p>{{ user[6] }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+        {% else %}
+        <p style="justify-self: center; font-size: 2em;">Pro zobrazení uživatelů se musíte <a href="{{ url_for('login') }}">přihlásit</a> nebo <a href="{{ url_for('register') }}">zaregistrovat.</a></p>
+        {% endif %}
+    </main>
+</body>
+</html>

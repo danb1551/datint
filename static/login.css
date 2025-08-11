@@ -1,0 +1,12 @@
+main {
+    text-align: center;
+}
+
+form {
+    width: 70%;
+}
+
+div {
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 24px;
+}

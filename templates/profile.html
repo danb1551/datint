@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Upravit profil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vse.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='logreg.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">DATINT</a></h1>
+        <nav>
+            <a href="{{ url_for('profile') }}">Upravit profil</a>
+            <a href="{{ url_for('logout') }}">Odhlásit se</a>
+        </nav>
+    </header>
+    <main>
+        <div>
+            <form method="post" enctype="multipart/form-data">
+                <h2>Upravit profil</h2>
+                <label>Jméno: <input type="text" name="name" value="{{ user[0] }}"></label><br>
+                <label>Instagram: <br><input type="text" name="instagram" value="{{ user[1] }}"></label><br>
+                <label>Status: 
+                    <select name="status">
+                        <option value="ZADANÝ" {% if user[2] == 'ZADANÝ' %}selected{% endif %}>Zadaný</option>
+                        <option value="VOLNÝ" {% if user[2] == 'VOLNÝ' %}selected{% endif %}>Volný</option>
+                        <option value="NIKOHO NEHLEDÁ" {% if user[2] == 'NIKOHO NEHLEDÁ' %}selected{% endif %}>Nikoho nehledá</option>
+                    </select>
+                </label><br>
+                <label>Pokoj na intru: <input type="text" name="room" value="{{ user[3] }}"></label><br>
+                <label>Pohlaví: <input type="text" name="gender" value="{{ user[4] }}"></label><br>
+                <label>Věk: <input type="number" name="age" value="{{ user[5] }}" min="0"></label><br>
+    <!--            <label>Info: <textarea name="info">{{ user[6] }}</textarea></label><br>
+            <label>Info: <br><textarea name="info"></textarea></label><br>  -->
+                <label>Info: <textarea name="info" id="info" maxlength="250" oninput="updateCharCount()">{{ user[6] }}</textarea></label><br>
+                <p>Zbývající znaky: <span id="charCount">250</span></p>
+                <label>Fotografie: <input type="file" name="photo"></label><br>
+                <button type="submit">Uložit změny</button>
+            </form>
+        </div>
+    </main>
+    <script>
+        function updateCharCount() {
+            const textarea = document.getElementById('info');
+            const charCount = document.getElementById('charCount');
+            const maxLength = textarea.getAttribute('maxlength');
+            const remaining = maxLength - textarea.value.length;
+            charCount.textContent = remaining;
+        }
+    </script>        
+</body>
+</html>

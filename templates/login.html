@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Přihlášení</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vse.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='logreg.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">DATINT</a></h1>
+        <nav>
+            <a href="{{ url_for('login') }}">Přihlásit se</a>
+            <a href="{{ url_for('register') }}">Zaregistrovat se</a>
+        </nav>
+    </header>
+    <main>
+            {% if error_message %}
+            <p style="color: red; text-align: center; align-items: center;">{{ error_message }}</p>
+            {% endif %}
+        <div>
+            <form method="post">
+                <h2 style="text-align: center;">Přihlášení</h2>
+                <label>Uživatelské jméno: <input type="text" name="username" required></label><br>
+                <label>Heslo: <input type="password" name="password" required></label><br>
+                <button type="submit" style="margin-top: 24px;">Přihlásit se</button>
+                <p><a href="{{ url_for('register') }}">Nemáte účet? Zaregistrujte se zde.</a></p>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
