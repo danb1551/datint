@@ -4,7 +4,7 @@ import os
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
-app.secret_key = 'c6ea2833b6431041f67550e29786041d'
+app.secret_key = 'your secret key'
 UPLOAD_FOLDER = 'fotky'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
